@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="NOVA — AI Virtual Assistant with voice control, system automation, and intelligent chat powered by Google Gemini.">
+    <title>NOVA — AI Virtual Assistant</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <!-- Animated Background -->
+    <canvas id="particleCanvas"></canvas>
+
+    <!-- Main Container -->
+    <div id="app" class="app-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-container">
+                    <div class="logo-glow"></div>
+                    <div class="logo-icon">
+                        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="24" cy="24" r="20" stroke="url(#logoGrad)" stroke-width="2.5" fill="none"/>
+                            <path d="M24 8 L24 40 M8 24 L40 24 M12 12 L36 36 M36 12 L12 36" stroke="url(#logoGrad)" stroke-width="1.5" opacity="0.3"/>
+                            <circle cx="24" cy="24" r="8" fill="url(#logoGrad)" opacity="0.8"/>
+                            <circle cx="24" cy="24" r="4" fill="white" opacity="0.9"/>
+                            <defs>
+                                <linearGradient id="logoGrad" x1="0" y1="0" x2="48" y2="48">
+                                    <stop offset="0%" stop-color="#06b6d4"/>
+                                    <stop offset="50%" stop-color="#8b5cf6"/>
+                                    <stop offset="100%" stop-color="#ec4899"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                    <div class="logo-text">
+                        <h1>NOVA</h1>
+                        <span class="logo-subtitle">AI Assistant</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Commands -->
+            <div class="sidebar-section">
+                <h3 class="section-title">
+                    <span class="section-icon">⚡</span>
+                    Quick Commands
+                </h3>
+                <div class="quick-commands">
+                    <button class="cmd-btn" data-cmd="What time is it?">
+                        <span class="cmd-icon">🕐</span>
+                        <span>Time</span>
+                    </button>
+                    <button class="cmd-btn" data-cmd="What's my system info?">
+                        <span class="cmd-icon">💻</span>
+                        <span>System</span>
+                    </button>
+                    <button class="cmd-btn" data-cmd="Take a screenshot">
+                        <span class="cmd-icon">📸</span>
+                        <span>Screenshot</span>
+                    </button>
+                    <button class="cmd-btn" data-cmd="Open Chrome">
+                        <span class="cmd-icon">🌐</span>
+                        <span>Chrome</span>
+                    </button>
+                    <button class="cmd-btn" data-cmd="Open Calculator">
+                        <span class="cmd-icon">🧮</span>
+                        <span>Calculator</span>
+                    </button>
+                    <button class="cmd-btn" data-cmd="Open Notepad">
+                        <span class="cmd-icon">📝</span>
+                        <span>Notepad</span>
+                    </button>
+                    <button class="cmd-btn" data-cmd="Search for latest tech news">
+                        <span class="cmd-icon">🔍</span>
+                        <span>Search</span>
+                    </button>
+                    <button class="cmd-btn" data-cmd="Tell me a joke">
+                        <span class="cmd-icon">😄</span>
+                        <span>Joke</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- System Stats -->
+            <div class="sidebar-section">
+                <h3 class="section-title">
+                    <span class="section-icon">📊</span>
+                    System Monitor
+                </h3>
+                <div class="system-stats" id="systemStats">
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <span class="stat-label">CPU</span>
+                            <span class="stat-value" id="cpuUsage">--</span>
+                        </div>
+                        <div class="stat-bar">
+                            <div class="stat-fill cpu-fill" id="cpuBar" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <span class="stat-label">RAM</span>
+                            <span class="stat-value" id="ramUsage">--</span>
+                        </div>
+                        <div class="stat-bar">
+                            <div class="stat-fill ram-fill" id="ramBar" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <span class="stat-label">Disk</span>
+                            <span class="stat-value" id="diskUsage">--</span>
+                        </div>
+                        <div class="stat-bar">
+                            <div class="stat-fill disk-fill" id="diskBar" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <span class="stat-label">Battery</span>
+                            <span class="stat-value" id="batteryLevel">--</span>
+                        </div>
+                        <div class="stat-bar">
+                            <div class="stat-fill battery-fill" id="batteryBar" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Active Alarms -->
+            <div class="sidebar-section">
+                <h3 class="section-title">
+                    <span class="section-icon">⏰</span>
+                    Active Alarms
+                </h3>
+                <div id="alarmsList" class="alarms-list">
+                    <p class="no-alarms">No active alarms</p>
+                </div>
+            </div>
+
+            <div class="sidebar-footer">
+                <button class="reset-btn" id="resetChat" title="Clear chat history">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+                        <path d="M3 3v5h5"/>
+                    </svg>
+                    Reset Chat
+                </button>
+                <div class="version-info">v1.0.0 • Powered by Gemini AI</div>
+            </div>
+        </aside>
+
+        <!-- Main Chat Area -->
+        <main class="main-content">
+            <!-- Top Bar -->
+            <header class="top-bar">
+                <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="3" y1="6" x2="21" y2="6"/>
+                        <line x1="3" y1="12" x2="21" y2="12"/>
+                        <line x1="3" y1="18" x2="21" y2="18"/>
+                    </svg>
+                </button>
+                <div class="top-bar-center">
+                    <div class="status-indicator" id="statusIndicator">
+                        <span class="status-dot online"></span>
+                        <span class="status-text">NOVA Online</span>
+                    </div>
+                </div>
+                <div class="top-bar-actions">
+                    <button class="action-btn" id="toggleVoice" title="Toggle voice output">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                            <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                        </svg>
+                    </button>
+                    <button class="action-btn" id="toggleWakeWord" title="Toggle wake word detection">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+                            <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                            <line x1="12" y1="19" x2="12" y2="23"/>
+                            <line x1="8" y1="23" x2="16" y2="23"/>
+                        </svg>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Chat Messages -->
+            <div class="chat-container" id="chatContainer">
+                <div class="chat-messages" id="chatMessages">
+                    <!-- Welcome Message -->
+                    <div class="message assistant-message welcome-msg" id="welcomeMsg">
+                        <div class="message-avatar">
+                            <div class="avatar-glow"></div>
+                            <span>🤖</span>
+                        </div>
+                        <div class="message-content">
+                            <div class="message-bubble">
+                                <div class="welcome-hero">
+                                    <h2>Hello! I'm <span class="gradient-text">NOVA</span></h2>
+                                    <p>Your AI-powered virtual assistant. I can help you with:</p>
+                                </div>
+                                <div class="capability-grid">
+                                    <div class="capability-card">
+                                        <span class="cap-icon">💬</span>
+                                        <span class="cap-text">Chat & Answer Questions</span>
+                                    </div>
+                                    <div class="capability-card">
+                                        <span class="cap-icon">🎤</span>
+                                        <span class="cap-text">Voice Commands</span>
+                                    </div>
+                                    <div class="capability-card">
+                                        <span class="cap-icon">🖥️</span>
+                                        <span class="cap-text">Open & Close Apps</span>
+                                    </div>
+                                    <div class="capability-card">
+                                        <span class="cap-icon">📧</span>
+                                        <span class="cap-text">Send Emails</span>
+                                    </div>
+                                    <div class="capability-card">
+                                        <span class="cap-icon">🎵</span>
+                                        <span class="cap-text">Play Music</span>
+                                    </div>
+                                    <div class="capability-card">
+                                        <span class="cap-icon">⏰</span>
+                                        <span class="cap-text">Set Alarms & Timers</span>
+                                    </div>
+                                    <div class="capability-card">
+                                        <span class="cap-icon">🔍</span>
+                                        <span class="cap-text">Search the Web</span>
+                                    </div>
+                                    <div class="capability-card">
+                                        <span class="cap-icon">📊</span>
+                                        <span class="cap-text">System Monitoring</span>
+                                    </div>
+                                </div>
+                                <p class="welcome-hint">Type a message or click the <strong>microphone</strong> button to start talking!</p>
+                            </div>
+                            <span class="message-time">Just now</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Voice Visualizer Overlay -->
+            <div class="voice-overlay" id="voiceOverlay">
+                <div class="voice-visualizer">
+                    <div class="voice-ring ring-1"></div>
+                    <div class="voice-ring ring-2"></div>
+                    <div class="voice-ring ring-3"></div>
+                    <div class="voice-mic-icon">🎤</div>
+                </div>
+                <p class="voice-status" id="voiceStatus">Listening...</p>
+                <p class="voice-transcript" id="voiceTranscript"></p>
+                <button class="voice-cancel-btn" id="voiceCancelBtn">Cancel</button>
+            </div>
+
+            <!-- Alarm Notification -->
+            <div class="alarm-notification" id="alarmNotification">
+                <div class="alarm-content">
+                    <span class="alarm-icon">🔔</span>
+                    <div class="alarm-info">
+                        <strong id="alarmLabel">Alarm</strong>
+                        <span id="alarmTime"></span>
+                    </div>
+                    <button class="alarm-dismiss" id="alarmDismiss">Dismiss</button>
+                </div>
+            </div>
+
+            <!-- Input Area -->
+            <div class="input-area">
+                <div class="input-wrapper">
+                    <div class="input-glow"></div>
+                    <textarea 
+                        id="messageInput" 
+                        placeholder="Type your message or say 'Hey Nova'..." 
+                        rows="1"
+                        autocomplete="off"
+                    ></textarea>
+                    <div class="input-actions">
+                        <button class="mic-btn" id="micBtn" title="Voice input (Ctrl+M)">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+                                <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                                <line x1="12" y1="19" x2="12" y2="23"/>
+                                <line x1="8" y1="23" x2="16" y2="23"/>
+                            </svg>
+                        </button>
+                        <button class="send-btn" id="sendBtn" title="Send message (Enter)">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="22" y1="2" x2="11" y2="13"/>
+                                <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                <div class="input-hints">
+                    <span><kbd>Enter</kbd> Send</span>
+                    <span><kbd>Ctrl+M</kbd> Voice</span>
+                    <span><kbd>Shift+Enter</kbd> New line</span>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Audio for alarm -->
+    <audio id="alarmAudio" preload="auto">
+        <source src="data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbsGEcBj2a2teleR4FMIreli4YExIxcKCXdEQ7VYaYdUlBUXyUiWZGPk51h4BbQ0VVdoF6Zk9HT2RzdGNPSEpbcXRcTEI7Sl1cTkI8QVFZUk1DOzxDSkxEPTs+RklGQT49P0JFQkA9PD1AQ0FAPTw9QEJBQD08PUBCQT8+PDxAQkE/Pjw8QEFBQD49PD9BQT8+PTw/QUFAPj09P0FBQD4+PT9BQUA+Pj0/QUFAQD49P0FBQD4+PT9BQUA+Pj0/QUA/Pj49P0FAQD4+PT9BQD8+Pj0/QUA/Pj49P0FAQD4+PD9BQEQvAAA=" type="audio/wav"/>
+    </audio>
+
+    <script src="/static/js/animations.js"></script>
+    <script src="/static/js/voice.js"></script>
+    <script src="/static/js/chat.js"></script>
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
